@@ -153,6 +153,14 @@ class curl_manager {
         $curlinfo = $curl->get_info();
 
         $code = (int) $curlinfo["http_code"];
+        // Some servers answer HEAD with 4xx but GET with 200, so retry once with GET.
+        // Not on 429: a second request right away makes the rate limit worse.
+        if ($code >= 400 && $code < 500 && $code !== 429) {
+            $curl = new curl();
+            $curl->get($url, null, $curloptions);
+            $curlinfo = $curl->get_info();
+            $code = (int) $curlinfo["http_code"];
+        }
         if ($code === 0) {
             // Code 0: timeout or other curl error.
             $context = $parseurl + ["url" => $url, "curl_errno" => $curl->get_errno(), "curl_error" => $curl->error];
