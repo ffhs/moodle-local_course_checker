@@ -93,3 +93,11 @@ if ($hassiteconfig) {
     }
     $settings = null;
 }
+
+// Site-wide overview of all courses, under Site administration > Reports.
+$ADMIN->add('reports', new admin_externalpage(
+    'local_course_checker_overview',
+    get_string('overview', 'local_course_checker'),
+    new moodle_url('/local/course_checker/overview.php'),
+    'local/course_checker:viewoverview'
+));

@@ -65,6 +65,21 @@ $capabilities = [
         ],
         'clonepermissionsfrom' => 'moodle/site:viewreports',
     ],
+    'local/course_checker:viewoverview' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
+    'local/course_checker:runallchecks' => [
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
     'local/course_checker:view_navigation' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_COURSE,

@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026090500;
+$plugin->version = 2026111300;
 $plugin->requires = 2025041400;
 $plugin->release = 'v5.0-r2';
 $plugin->component = 'local_course_checker';
