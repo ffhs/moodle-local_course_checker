@@ -40,6 +40,10 @@ class curl_manager {
     const CONNECT_TIMEOUT_SETTING = 'coursechecker_links/connect_timeout';
     /** @var int Default value for CURL connection timeout in seconds. */
     const CONNECT_TIMEOUT_DEFAULT = 5;
+    /** @var string Configuration path for the delay before each request. */
+    const DELAY_SETTING = 'coursechecker_links/delay';
+    /** @var int Default delay before each request in milliseconds. */
+    const DELAY_DEFAULT = 0;
     /** @var string Configuration path for the URL whitelist setting. */
     const URL_WHITELIST_SETTING = 'coursechecker_links/url_whitelist';
     /** @var string Default value for URL whitelist (newline-separated). */
@@ -66,6 +70,8 @@ class curl_manager {
     protected string $htmlerrorregex;
     /** @var array Array of CURL options. */
     private array $curloptions;
+    /** @var int Milliseconds to wait before each request. */
+    private int $delay;
 
     /**
      * Constructor. Loads checker configuration and initializes CURL-related settings.
@@ -88,6 +94,7 @@ class curl_manager {
             "CURLOPT_SSL_VERIFYPEER" => 1,
             "CURLOPT_ENCODING" => "gzip",
         ];
+        $this->delay = (int) config::get(self::DELAY_SETTING, self::DELAY_DEFAULT);
         $this->check = $check;
     }
 
@@ -149,6 +156,7 @@ class curl_manager {
             "CURLOPT_REFERER" => $url, // Essentially this tells the server which page sent you there.
         ]);
 
+        usleep($this->delay * 1000);
         $curl->head($url, $curloptions);
         $curlinfo = $curl->get_info();
 
@@ -178,6 +186,13 @@ class curl_manager {
 
             $message = translation_manager::generate('url_code_valid', 'coursechecker_links', $context);
             $this->check->add_successful($title, $link, $message, $customdata);
+            return;
+        }
+
+        // Error 429: the website refused because of too many requests. This does not mean the link is broken.
+        if ($code === 429) {
+            $message = translation_manager::generate('error_ratelimited', 'coursechecker_links', $context);
+            $this->check->add_warning($title, $link, $message, $customdata);
             return;
         }
 
@@ -269,6 +284,7 @@ class curl_manager {
             'CURLOPT_REFERER' => $url,
         ]);
 
+        usleep($this->delay * 1000);
         $content = $curl->get($url, null, $curloptions);
 
         $info = $curl->get_info();

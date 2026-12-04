@@ -47,12 +47,15 @@ $string['error_httpsecurity'] = 'The link <b>{$a}</b> is blocked due to <b>Moodl
 $string['domain_is_whitelisted'] = 'The domain <b>{$a->host}</b> is on the <b>exception list</b> (whitelist). The link <b>{$a->url}</b> was therefore <b>not checked</b>.';
 $string['url_is_whitelisted'] = 'The link <b>{$a->url}</b> is on the <b>exception list</b> (whitelist) and was <b>not checked</b>.';
 $string['html_error_detected'] = 'The link <b>{$a->url}</b> seems to lead to an <b>error page</b>, although the connection was successful (Status {$a->http_code}). <b>Please check the link manually.</b>';
+$string['error_ratelimited'] = 'The link <b>{$a->url}</b> was <b>not checked</b>: the website refused because of too many requests <b>(Error 429)</b>. Increase the setting "Delay between requests" or check the link manually.';
 
 // Settings.
 $string['timeout_setting'] = 'cURL timeout';
 $string['timeout_setting_desc'] = 'Time to connect to the server and exchange data.';
 $string['connect_timeout_setting'] = 'cURL connection timeout';
 $string['connect_timeout_setting_desc'] = 'Time to connect to the server.';
+$string['delay_setting'] = 'Delay between requests (ms)';
+$string['delay_setting_desc'] = 'Milliseconds to wait before each request. Some websites refuse with "Error 429 (Too many requests)" when many links are checked in a row. 0 = no delay.';
 $string['useragent_setting'] = 'User Agent';
 $string['useragent_setting_desc'] = 'User Agents tell a website what browser is being used.';
 $string['url_whitelist_setting'] = 'URL whitelist';

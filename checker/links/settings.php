@@ -59,6 +59,18 @@ $timeout = new admin_setting_restrictedint(
 $timeout->set_maximum(300)->set_minimum(0);
 $settings->add($timeout);
 
+// Delay before each request setting.
+$visiblename = get_string('delay_setting', 'coursechecker_links');
+$description = get_string('delay_setting_desc', 'coursechecker_links');
+$delay = new admin_setting_restrictedint(
+    curl_manager::DELAY_SETTING,
+    $visiblename,
+    $description,
+    curl_manager::DELAY_DEFAULT
+);
+$delay->set_maximum(10000)->set_minimum(0);
+$settings->add($delay);
+
 // Link Checker Useragent setting.
 $visiblename = get_string('useragent_setting', 'coursechecker_links');
 $description = get_string('useragent_setting_desc', 'coursechecker_links');
