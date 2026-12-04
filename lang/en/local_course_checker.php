@@ -151,3 +151,22 @@ $string['privacy:metadata:target'] = 'The target object (e.g., course_module).';
 $string['privacy:metadata:objectid'] = 'The ID of the affected object.';
 $string['privacy:metadata:other'] = 'Additional event data in JSON format.';
 $string['privacy:metadata:timecreated'] = 'The time the event was created.';
+
+// Site-wide overview of all courses.
+$string['check_all_courses_task'] = 'Run Course Checker for all courses';
+$string['course_checker:runallchecks'] = 'Allow user to run the Course Checker for all courses';
+$string['course_checker:viewoverview'] = 'Allow user to view the Course Checker overview';
+$string['overview'] = 'Course checker overview';
+$string['overview_allchecks'] = 'All checks';
+$string['overview_check'] = 'Check';
+$string['overview_lastrun'] = 'Last run';
+$string['overview_message'] = 'Message';
+$string['overview_nocourses'] = 'No course has been checked yet. Click "Run checks for all courses" to start.';
+$string['overview_noproblems'] = 'No problems found.';
+$string['overview_pending'] = '{$a} course checker tasks are still waiting to run. The report is not complete yet.';
+$string['overview_queued'] = 'Checks queued for {$a} courses. The results appear here when the tasks have run.';
+$string['overview_runall'] = 'Run checks for all courses';
+$string['overview_runall_confirm'] = 'This runs all enabled checks for every course on the site. It can take a long time. Continue?';
+$string['overview_tab_courses'] = 'Courses';
+$string['overview_tab_problems'] = 'Problems';
+$string['overview_where'] = 'Where';

@@ -40,15 +40,22 @@ class queue_check_task extends adhoc_task {
      * @param stdClass $course
      * @param array $checks
      * @param string $versionname
+     * @param bool $notify Send the user a message when the checks are done.
      * @return self
      */
-    public static function instance(stdClass $user, stdClass $course, array $checks, string $versionname = 'latest'): self {
+    public static function instance(
+        stdClass $user,
+        stdClass $course,
+        array $checks,
+        string $versionname = 'latest',
+        bool $notify = true
+    ): self {
         // We don't set_next_run_time, because this adhoc task needs to run directly after the queuing.
         // Lock is also not needed because the task uses the default lock.
         $task = new self();
         // Pass userid to set_userid. This allows to filter via usernames inside the tasklogs.
         $task->set_userid($user->id);
-        $data = ['user' => $user, 'course' => $course, 'checks' => $checks, 'version_name' => $versionname];
+        $data = ['user' => $user, 'course' => $course, 'checks' => $checks, 'version_name' => $versionname, 'notify' => $notify];
         $task->set_custom_data($data);
         return $task;
     }
@@ -89,9 +96,11 @@ class queue_check_task extends adhoc_task {
             mtrace("---Scheduling done: " . $checkname);
         }
 
-        // Prepare data for notification.
-        $sendnotificationadhoc = send_notification::instance($user, $course, $checks);
-        manager::queue_adhoc_task($sendnotificationadhoc, true);
+        // Prepare data for notification. Runs for all courses skip it, to avoid one message per course.
+        if ($data->notify ?? true) {
+            $sendnotificationadhoc = send_notification::instance($user, $course, $checks);
+            manager::queue_adhoc_task($sendnotificationadhoc, true);
+        }
 
         mtrace('Queuing checks completed.');
     }

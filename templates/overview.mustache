@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_course_checker/overview
+
+    Site-wide overview of the course checker results of all courses.
+    Tab "courses": one row per course. Tab "problems": one row per problem result.
+
+    Example context (json):
+    {
+        "runallbutton": "<button class=\"btn btn-primary\">Run all courses</button>",
+        "pendingnotice": "",
+        "tabs": "",
+        "courses": {
+            "checknames": [{"name": "Link check"}, {"name": "Quiz check"}],
+            "hasrows": true,
+            "rows": [
+                {
+                    "courseurl": "https://moodle.example.com/local/course_checker/index.php?courseid=2",
+                    "coursename": "Course 1",
+                    "cells": [
+                        {"ran": true, "badgeclass": "bg-danger", "text": "Failed (3)"},
+                        {"ran": false}
+                    ],
+                    "lastrun": "23/11/26, 13:11"
+                }
+            ],
+            "emptynotice": ""
+        }
+    }
+}}
+{{#runallbutton}}<div class="mb-3">{{{runallbutton}}}</div>{{/runallbutton}}
+{{{pendingnotice}}}
+{{{tabs}}}
+{{#courses}}
+    {{#hasrows}}
+    <div class="table-responsive">
+    <table class="generaltable">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} course {{/str}}</th>
+                {{#checknames}}<th scope="col">{{name}}</th>{{/checknames}}
+                <th scope="col">{{#str}} overview_lastrun, local_course_checker {{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <td><a href="{{courseurl}}">{{{coursename}}}</a></td>
+                {{#cells}}
+                <td>{{#ran}}<span class="badge {{badgeclass}}">{{text}}</span>{{/ran}}{{^ran}}-{{/ran}}</td>
+                {{/cells}}
+                <td>{{lastrun}}</td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+    </div>
+    {{/hasrows}}
+    {{{emptynotice}}}
+{{/courses}}
+{{#problems}}
+    <div class="mb-3">{{{checkselect}}}</div>
+    {{#hasrows}}
+    <div class="table-responsive">
+    <table class="generaltable">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} course {{/str}}</th>
+                <th scope="col">{{#str}} overview_check, local_course_checker {{/str}}</th>
+                <th scope="col">{{#str}} status {{/str}}</th>
+                <th scope="col">{{#str}} overview_where, local_course_checker {{/str}}</th>
+                <th scope="col">{{#str}} overview_message, local_course_checker {{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <td><a href="{{courseurl}}">{{{coursename}}}</a></td>
+                <td>{{checkname}}</td>
+                <td><span class="badge {{badgeclass}}">{{statustext}}</span></td>
+                <td>{{#link}}<a href="{{link}}" target="_blank">{{title}}</a>{{/link}}{{^link}}{{title}}{{/link}}</td>
+                <td>{{{message}}}</td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+    </div>
+    {{{pagingbar}}}
+    {{/hasrows}}
+    {{{emptynotice}}}
+{{/problems}}
