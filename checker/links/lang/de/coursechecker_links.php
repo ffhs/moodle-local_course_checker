@@ -47,12 +47,15 @@ $string['error_httpsecurity'] = 'Der Link <b>{$a}</b> ist aufgrund der <b>Moodle
 $string['domain_is_whitelisted'] = 'Die Domain <b>{$a->host}</b> steht auf der <b>Ausnahmeliste</b> (Whitelist). Der Link <b>{$a->url}</b> wurde daher <b>nicht geprüft</b>.';
 $string['url_is_whitelisted'] = 'Der Link <b>{$a->url}</b> steht auf der <b>Ausnahmeliste</b> (Whitelist) und wurde <b>nicht geprüft</b>.';
 $string['html_error_detected'] = 'Der Link <b>{$a->url}</b> scheint auf eine <b>Fehlerseite</b> zu führen, obwohl die Verbindung erfolgreich war (Status {$a->http_code}). <b>Bitte prüfen Sie den Link manuell.</b>';
+$string['error_ratelimited'] = 'Der Link <b>{$a->url}</b> wurde <b>nicht geprüft</b>: Die Website hat wegen zu vieler Anfragen abgelehnt <b>(Fehler 429)</b>. Erhöhen Sie die Einstellung «Wartezeit zwischen Anfragen» oder prüfen Sie den Link manuell.';
 
 // Einstellungen.
 $string['timeout_setting'] = 'cURL-Timeout';
 $string['timeout_setting_desc'] = 'Zeitspanne für die Verbindung zum Server und den Datenaustausch.';
 $string['connect_timeout_setting'] = 'cURL-Verbindungs-Timeout';
 $string['connect_timeout_setting_desc'] = 'Zeitspanne für die Herstellung der Verbindung zum Server.';
+$string['delay_setting'] = 'Wartezeit zwischen Anfragen (ms)';
+$string['delay_setting_desc'] = 'Millisekunden, die vor jeder Anfrage gewartet werden. Manche Websites lehnen mit «Fehler 429 (Too many requests)» ab, wenn viele Links hintereinander geprüft werden. 0 = keine Wartezeit.';
 $string['useragent_setting'] = 'User-Agent';
 $string['useragent_setting_desc'] = 'Der User-Agent teilt einer Webseite mit, welcher Browser verwendet wird.';
 $string['url_whitelist_setting'] = 'URL-Whitelist';
